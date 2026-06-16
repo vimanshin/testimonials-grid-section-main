@@ -1,0 +1,21 @@
+@use 'variables';
+
+// Миксин: медиа-запрос от заданной ширины (mobile-first)
+@mixin respond($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+// Удобные алиасы для частых брейкпоинтов
+@mixin tablet {
+  @include respond(variables.$breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @include respond(variables.$breakpoint-desktop) {
+    @content;
+  }
+}

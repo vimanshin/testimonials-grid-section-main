@@ -1,0 +1,149 @@
+@use '../abstracts/variables';
+@use '../abstracts/mixins';
+
+// Блок: карточка отзыва
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; // 16px между шапкой/заголовком/цитатой
+
+  padding: variables.$card-padding;
+  border-radius: variables.$card-radius;
+  box-shadow: variables.$card-shadow;
+
+  position: relative; // якорь для паттерна (Этап 5)
+  overflow: hidden;
+
+  // База — светлые карточки (Jeanette, Kira)
+  background-color: variables.$color-white;
+  color: variables.$color-grey-500;
+}
+
+// Шапка: аватар + автор
+.card__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+// Аватар — круг
+.card__avatar {
+  width: variables.$card-avatar-size;
+  height: variables.$card-avatar-size;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+// Блок «имя + статус»
+.card__author {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem; // 4px между именем и статусом (как в макете)
+}
+
+// Имя автора
+.card__name {
+  font-weight: variables.$font-weight-medium; // 500 по макету
+  line-height: 1.1;
+  // цвет наследуется от .card
+}
+
+// Подпись "Verified Graduate"
+.card__meta {
+  font-size: variables.$font-size-small; // 11px
+  line-height: 1.1;
+  color: variables.$color-grey-400;
+}
+
+// Заголовок-цитата (крупный текст)
+.card__title {
+  font-size: variables.$card-title-size; // 20px
+  font-weight: variables.$font-weight-semibold; // 600
+  line-height: variables.$card-title-line-height;
+  position: relative;
+  z-index: 1;
+}
+
+// Основной текст отзыва
+.card__quote {
+  color: variables.$color-grey-400; // светлые карточки (Jeanette, Kira)
+  line-height: 1.4;
+  position: relative;
+  z-index: 1;
+}
+
+// ============================================
+// Модификаторы карточек (свои цвета, без opacity)
+// ============================================
+
+// Daniel — фиолетовый фон + паттерн
+.card--daniel {
+  background-color: variables.$color-purple-500;
+  color: variables.$color-white; // name + title
+
+  .card__meta,
+  .card__quote {
+    color: variables.$color-purple-50;
+  }
+
+  .card__avatar {
+    outline: 0.125rem solid variables.$color-purple-300;
+  }
+
+  // ::before всегда вне потока — на mobile невидимый 0×0
+  &::before {
+    content: '';
+    position: absolute; // ← всегда absolute, не только в @media
+    z-index: 0;
+  }
+
+  @include mixins.tablet {
+    &::before {
+      top: 0;
+      right: 10.5rem;
+      width: 6.5rem; // 104px — размер SVG
+      height: 6.375rem; // 102px
+      background-image: url('../assets/images/bg-pattern-quotation.svg');
+      background-repeat: no-repeat;
+    }
+  }
+  @include mixins.desktop {
+    &::before {
+      right: 3.8rem;
+    }
+  }
+}
+
+// Jonathan — серо-синий фон
+.card--jonathan {
+  background-color: variables.$color-grey-500;
+  color: variables.$color-white; // name + title
+
+  .card__meta,
+  .card__quote {
+    color: variables.$color-grey-100;
+  }
+}
+
+// Patrick — тёмно-синий фон (четыре разных цвета текста)
+.card--patrick {
+  background-color: variables.$color-dark-blue;
+  color: variables.$color-white; // name + verified
+
+  .card__title {
+    color: variables.$color-grey-200;
+  }
+
+  .card__quote {
+    color: variables.$color-grey-100;
+  }
+
+  .card__avatar {
+    outline: 0.125rem solid variables.$color-purple-500;
+  }
+}
+
+// Jeanette, Kira — белые: полностью наследуют базу .card

@@ -1,0 +1,6 @@
+// Точка сборки — подключаем все партиалы через @use
+@use 'abstracts/variables';
+@use 'abstracts/mixins';
+@use 'base/global';
+@use 'components/card';
+@use 'components/button';

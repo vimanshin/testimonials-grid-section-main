@@ -1,0 +1,76 @@
+@use '../abstracts/variables';
+@use '../abstracts/mixins';
+
+html {
+  font-size: 100%; // база для rem: 1rem = 16px
+}
+
+body {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center; // центр по горизонтали и вертикали
+  padding: 4.563rem 2.188rem;
+  font-family: variables.$font-family-base;
+  font-size: variables.$font-size-base;
+  font-weight: variables.$font-weight-medium;
+  line-height: 1.4;
+  color: variables.$color-grey-500;
+  background-color: variables.$color-grey-100;
+
+  @include mixins.tablet {
+    padding: 5.188rem 3.75rem;
+  }
+}
+
+// Обёртка — ограничивает ширину контента
+.page {
+  width: 100%;
+  max-width: variables.$container-max-width; // 1114px
+  margin-inline: auto;
+}
+
+// Сетка отзывов — mobile: одна колонка
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: variables.$grid-gap; // 2rem (32px по макету)
+
+  // Планшет: 2 колонки
+  @include mixins.tablet {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'daniel   daniel'
+      'jonathan jeanette'
+      'patrick  patrick'
+      'kira     kira';
+  }
+
+  // Десктоп: 4 колонки × 2 строки
+  @include mixins.desktop {
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: variables.$grid-gap; // 32px горизонтально
+    row-gap: variables.$grid-gap-row; // 24px вертикально
+    grid-template-areas:
+      'daniel   daniel   jonathan kira'
+      'jeanette patrick  patrick  kira';
+  }
+}
+
+// Размещение карточек в сетке (с планшета)
+@include mixins.tablet {
+  .card--daniel {
+    grid-area: daniel;
+  }
+  .card--jonathan {
+    grid-area: jonathan;
+  }
+  .card--jeanette {
+    grid-area: jeanette;
+  }
+  .card--patrick {
+    grid-area: patrick;
+  }
+  .card--kira {
+    grid-area: kira;
+  }
+}

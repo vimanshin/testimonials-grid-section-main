@@ -32,10 +32,31 @@
 
 ### Использованные технологии
 
-- Семантическая разметка HTML5
-- Кастомные свойства CSS (CSS custom properties)
-- Flexbox
-- CSS Grid
-- Mobile-first подход
+- Семантическая разметка HTML5 (`article`, `blockquote`, `main`, `section`)
+- SCSS (Sass) — переменные, миксины, партиалы, `@use`
+- CSS Flexbox — раскладка внутри карточки
+- CSS Grid — адаптивная сетка страницы (`grid-template-areas`)
+- Mobile-first подход — три брейкпоинта: 375px / 768px / 1114px
 
 ### Чему я научился
+
+Научился строить адаптивную сетку через `grid-template-areas` — 
+это позволяет описывать раскладку наглядно, как ASCII-схему, 
+и легко перекраивать её под разные экраны.
+Разобрался с архитектурой SCSS: разбивка на партиалы (`_variables`, 
+`_mixins`, `_global`, `_card`), подключение через `@use` вместо 
+устаревшего `@import`, обращение к переменным через namespace.
+Узнал разницу между `border` и `outline`: `border` уменьшает 
+содержимое при `box-sizing: border-box`, а `outline` рисуется 
+снаружи и не влияет на размеры — это важно для аватаров.
+Научился работать с Figma Inspect: снимать точные значения цветов, 
+типографики и отступов с конкретных узлов макета.
+```css
+/* Адаптивная сетка через grid-template-areas */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-areas:
+    'daniel   daniel   jonathan kira'
+    'jeanette patrick  patrick  kira';
+}
